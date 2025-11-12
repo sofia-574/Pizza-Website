@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order | The Pizza Oven</title>
+</head>
+<body style="margin:0;font-family:Arial, sans-serif;background-color:#fff7ec;color:#333;">
+
+  <!-- HEADER -->
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:15px 25px;background-color:#ffbe76;box-shadow:0 3px 8px rgba(0,0,0,0.2);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="pizza.png" alt="Pizza Oven Logo" style="width:70px;height:auto;">
+      <h1 style="color:#b10f2e;">The Pizza Oven</h1>
+    </div>
+
+    <!-- Cart icon with counter -->
+    <div style="position:relative;cursor:pointer;">
+      <div id="cart-icon" style="font-size:2rem;">🛒</div>
+      <span id="cart-count" style="position:absolute;top:-10px;right:-10px;background-color:#b10f2e;color:white;font-size:0.8rem;border-radius:50%;padding:3px 7px;">0</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main style="padding:20px;max-width:1000px;margin:auto;">
+    <h2 style="text-align:center;color:#b10f2e;margin-bottom:20px;">🍽️ Build & Order Your Meal</h2>
+
+    <!-- Feedback Message -->
+    <div id="addedMessage" style="display:none;text-align:center;background-color:#b10f2e;color:white;padding:10px;border-radius:8px;width:200px;margin:10px auto;">✅ Added to Cart!</div>
+
+    <!-- Signature Pizzas -->
+    <section style="margin-top:20px;">
+      <h3>🍕 Signature Pizzas</h3>
+      <p>Choose from our best-selling pizzas crafted in our traditional stone oven.</p>
+      <div>
+        <p>Margherita - $10.99</p><button class="addItem" data-item="Margherita Pizza" data-price="10.99">Add to Cart</button>
+        <p>Pepperoni - $11.99</p><button class="addItem" data-item="Pepperoni Pizza" data-price="11.99">Add to Cart</button>
+        <p>Meat Lovers - $13.49</p><button class="addItem" data-item="Meat Lovers Pizza" data-price="13.49">Add to Cart</button>
+        <p>BBQ Chicken - $12.99</p><button class="addItem" data-item="BBQ Chicken Pizza" data-price="12.99">Add to Cart</button>
+        <p>Veggie Delight - $11.49</p><button class="addItem" data-item="Veggie Delight Pizza" data-price="11.49">Add to Cart</button>
+      </div>
+    </section>
+
+    <hr style="margin:30px 0;">
+
+    <!-- Build Your Own Pizza -->
+    <section>
+      <h3>🍕 Build Your Own Pizza</h3>
+      <form id="pizzaForm" style="margin-top:10px;">
+        <label><strong>Choose Size:</strong></label><br>
+        <select id="pizzaSize">
+          <option value="Small" data-price="8.99">Small - $8.99</option>
+          <option value="Medium" data-price="10.99">Medium - $10.99</option>
+          <option value="Large" data-price="12.99">Large - $12.99</option>
+        </select>
+
+        <p><strong>Select Toppings ($1.00 each):</strong></p>
+        <label><input type="checkbox" name="topping" value="Pepperoni"> Pepperoni</label><br>
+        <label><input type="checkbox" name="topping" value="Mushrooms"> Mushrooms</label><br>
+        <label><input type="checkbox" name="topping" value="Onions"> Onions</label><br>
+        <label><input type="checkbox" name="topping" value="Olives"> Olives</label><br>
+        <label><input type="checkbox" name="topping" value="Bacon"> Bacon</label><br>
+        <label><input type="checkbox" name="topping" value="Sausage"> Sausage</label><br>
+        <label><input type="checkbox" name="topping" value="Green Peppers"> Green Peppers</label><br>
+        <label><input type="checkbox" name="topping" value="Pineapple"> Pineapple</label><br>
+        <label><input type="checkbox" name="topping" value="Extra Cheese"> Extra Cheese</label><br>
+
+        <button type="button" id="addPizza" style="margin-top:10px;">Add Custom Pizza to Cart</button>
+      </form>
+    </section>
+
+    <hr style="margin:30px 0;">
+
+    <!-- Drinks -->
+    <section>
+      <h3>🥤 Drinks</h3>
+      <label><strong>Select a Drink:</strong></label><br>
+      <select id="drinkSelect">
+        <option value="">--Choose a Drink--</option>
+        <option data-price="1.99">Coke - $1.99</option>
+        <option data-price="1.99">Sprite - $1.99</option>
+        <option data-price="2.49">Iced Tea - $2.49</option>
+        <option data-price="2.99">Lemonade - $2.99</option>
+        <option data-price="3.49">Root Beer - $3.49</option>
+        <option data-price="2.99">Orange Soda - $2.99</option>
+        <option data-price="1.49">Bottled Water - $1.49</option>
+        <option data-price="3.99">Coffee - $3.99</option>
+        <option data-price="4.49">Hot Chocolate - $4.49</option>
+        <option data-price="3.49">Fruit Punch - $3.49</option>
+        <option data-price="4.99">Strawberry Smoothie - $4.99</option>
+        <option data-price="4.99">Vanilla Milkshake - $4.99</option>
+      </select>
+      <button type="button" id="addDrink" style="margin-top:10px;">Add Drink to Cart</button>
+    </section>
+
+    <hr style="margin:30px 0;">
+
+    <!-- Desserts -->
+    <section>
+      <h3>🍰 Desserts</h3>
+      <p>Finish your meal with something sweet!</p>
+      <p>Chocolate Lava Cake - $4.99</p><button class="addItem" data-item="Chocolate Lava Cake" data-price="4.99">Add to Cart</button>
+      <p>Cinnamon Sticks - $3.99</p><button class="addItem" data-item="Cinnamon Sticks" data-price="3.99">Add to Cart</button>
+      <p>Tiramisu - $5.49</p><button class="addItem" data-item="Tiramisu" data-price="5.49">Add to Cart</button>
+      <p>Chocolate Chip Cookies (3) - $2.99</p><button class="addItem" data-item="Chocolate Chip Cookies" data-price="2.99">Add to Cart</button>
+      <p>Fudge Brownie - $3.49</p><button class="addItem" data-item="Fudge Brownie" data-price="3.49">Add to Cart</button>
+      <p>New York Cheesecake - $5.99</p><button class="addItem" data-item="New York Cheesecake" data-price="5.99">Add to Cart</button>
+      <p>Ice Cream Sundae - $4.49</p><button class="addItem" data-item="Ice Cream Sundae" data-price="4.49">Add to Cart</button>
+      <p>Chocolate Mousse Cup - $4.79</p><button class="addItem" data-item="Chocolate Mousse Cup" data-price="4.79">Add to Cart</button>
+    </section>
+  </main>
+
+  <!-- CART SIDEBAR -->
+  <div id="cartPanel" style="position:fixed;top:0;right:-350px;width:300px;height:100vh;background-color:#fff3e0;box-shadow:-4px 0 10px rgba(0,0,0,0.2);padding:20px;transition:right 0.3s ease;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="backArrow" style="font-size:1.5rem;cursor:pointer;">⬅️</span>
+      <h3 style="color:#b10f2e;margin:0 auto;">🧾 Your Cart</h3>
+    </div>
+    <hr>
+    <ul id="cartItems" style="list-style:none;padding:0;"></ul>
+    <p style="font-weight:bold;text-align:center;">Total: $<span id="cartTotal">0.00</span></p>
+    <button id="checkoutBtn" style="display:block;margin:auto;background-color:#b10f2e;color:white;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;">Checkout</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align:center;background-color:#ffbe76;padding:20px;margin-top:40px;">
+    <p>&copy; 2025 The Pizza Oven</p>
+    <p>123 Main St, Ellwood City, PA | (724) 456-3896 | Open 11am - 9pm</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const cart = [];
+    const cartIcon = document.getElementById("cart-icon");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cart-count");
+    const addedMsg = document.getElementById("addedMessage");
+    const backArrow = document.getElementById("backArrow");
+
+    // Toggle cart panel
+    cartIcon.addEventListener("click", () => {
+      cartPanel.style.right = "0px";
+    });
+
+    backArrow.addEventListener("click", () => {
+      cartPanel.style.right = "-350px";
+    });
+
+    function updateCart() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+        cartItems.appendChild(li);
+        total += item.price;
+      });
+      cartTotal.textContent = total.toFixed(2);
+      cartCount.textContent = cart.length;
+    }
+
+    function showAddedMessage() {
+      addedMsg.style.display = "block";
+      setTimeout(() => { addedMsg.style.display = "none"; }, 1500);
+    }
+
+    // Add preset items
+    document.querySelectorAll(".addItem").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.item;
+        const price = parseFloat(btn.dataset.price);
+        cart.push({ name, price });
+        updateCart();
+        showAddedMessage();
+      });
+    });
+
+    // Add custom pizza
+    document.getElementById("addPizza").addEventListener("click", () => {
+      const sizeSelect = document.getElementById("pizzaSize");
+      const size = sizeSelect.value;
+      const basePrice = parseFloat(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
+      const toppings = Array.from(document.querySelectorAll('input[name="topping"]:checked')).map(t => t.value);
+      const totalPrice = basePrice + toppings.length * 1.0;
+      const pizzaName = `${size} Custom Pizza (${toppings.join(", ") || "No Toppings"})`;
+      cart.push({ name: pizzaName, price: totalPrice });
+      updateCart();
+      showAddedMessage();
+    });
+
+    // Add drink
+    document.getElementById("addDrink").addEventListener("click", () => {
+      const select = document.getElementById("drinkSelect");
+      const option = select.options[select.selectedIndex];
+      if (!option.value) return;
+      const name = option.text;
+      const price = parseFloat(option.dataset.price);
+      cart.push({ name, price });
+      updateCart();
+      showAddedMessage();
+    });
+  </script>
+</body>
+</html>
